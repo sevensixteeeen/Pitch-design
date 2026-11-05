@@ -491,6 +491,22 @@ clearing a search on Home shows placeholders instead of a "Nothing here yet" fla
 Home has loaded now shows up (the lists reload). Checks: 76 end-to-end tests (3 new, each failing on the old code)
 and 92 API tests pass.
 
+## Light and dark (2026-11-05, branch `build/light-mode`)
+
+One design system, two themes. `tokens.json` keeps one set of colour roles with a dark value (Glow, unchanged) and a
+light value ("Glow Day") for each, plus per-theme shadows, glow strengths and `brand` colours for the logo.
+`build_tokens.py` writes both: the computer's setting picks one unless `<html data-theme>` says otherwise, and
+`contrast.py` checks every theme (31 pairs each, 0 failing; 3 pairs added: orange text, muted text on blue
+highlights, and the selection on the workspace). Settings has Appearance (Match my computer / Light / Dark),
+remembered in this browser and applied by a tiny script in `index.html` before the page draws, so dark never
+flashes light. The editor's selection box, guides and handles re-read their colours when the theme changes; designs
+keep their own colours. No new packages.
+
+Checks: 79 end-to-end tests (3 new in `e2e/theme.spec.ts`: axe on Login, Home, Templates, Settings and the editor in
+dark, the setting and reload, the keyboard, a page's colour in both). The rest of the suite now runs in light, so
+every earlier axe scan covers light. F08-E3 timed out once while the computer was busy, then passed 4 runs in a row.
+92 API tests pass. Screenshots looked at: `brand/light-*.png`.
+
 ## Notes for later
 
 - The main JS file is 1,123 kB (336 kB gzipped) after 2c: Konva, supabase-js, Radix and the editor.

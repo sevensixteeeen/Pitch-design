@@ -1,5 +1,5 @@
-// Pitch's logo (replica/brand.md): a bold P in a rounded square with a marigold spark, an idea being
-// pitched. Colours come from the tokens, so the mark follows the palette. The wordmark is "pitch" in
+// Pitch's logo (replica/brand.md): a bold P in a rounded square with an orange spark, an idea being
+// pitched. Its colours are the brand tokens, the same in light and dark. The wordmark is "pitch" in
 // lowercase, in the display font. public/favicon.svg is the same mark with the colours written in.
 import { cn } from "../lib/cn";
 
@@ -13,13 +13,13 @@ export function LogoMark({ size = 32, label, className }: { size?: number; label
       className={cn("shrink-0", className)}
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     >
-      <rect width="64" height="64" rx="16" fill="var(--tk-color-accent)" />
+      <rect width="64" height="64" rx="16" fill="var(--tk-brand-blue)" />
       <path
-        fill="var(--tk-color-on-accent)"
+        fill="var(--tk-brand-ink)"
         fillRule="evenodd"
         d="M23 14h10a12 12 0 0 1 0 24h-6v8a4 4 0 0 1-8 0V18a4 4 0 0 1 4-4Zm4 8v8h6a4 4 0 0 0 0-8h-6Z"
       />
-      <circle cx="49" cy="15" r="4.5" fill="var(--tk-color-spark)" />
+      <circle cx="49" cy="15" r="4.5" fill="var(--tk-brand-spark)" />
     </svg>
   );
 }
