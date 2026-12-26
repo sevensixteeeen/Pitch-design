@@ -15,6 +15,9 @@ bold), which only needs 3:1. Without a pairs list, every colour whose name
 has text, fg or on- in it is checked against every colour whose name has bg,
 background or surface in it.
 
+A token file with "themes" ({"dark": {"color": {...}}, "light": {...}}) has every
+theme checked against the same pairs, one after the other.
+
 Thresholds (WCAG 2.2): normal text AA 4.5, AAA 7. Large text AA 3, AAA 4.5.
 UI parts and focus rings ("ui" as the third item) need 3.
 Exit code 1 when any pair fails AA, so it can gate a build.
@@ -129,13 +132,16 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         if len(a.args) == 2 and all(HEX.match(x) for x in a.args):
-            cols = {"fg": a.args[0], "bg": a.args[1]}
+            themes = {"": {"fg": a.args[0], "bg": a.args[1]}}
             pairs = [["fg", "bg"]]
         else:
             with open(a.args[0], encoding="utf-8") as fh:
                 tokens = json.load(fh)
-            cols = colours(tokens)
-            pairs = tokens.get("pairs") or default_pairs(cols)
+            if "themes" in tokens:
+                themes = {name: colours(theme) for name, theme in tokens["themes"].items()}
+            else:
+                themes = {"": colours(tokens)}
+            pairs = tokens.get("pairs") or default_pairs(next(iter(themes.values())))
     except (OSError, ValueError) as exc:
         print("contrast: %s" % exc, file=sys.stderr)
         return 2
@@ -143,9 +149,12 @@ def main(argv=None):
         print("contrast: no pairs to check. Add a \"pairs\" list to the token file.",
               file=sys.stderr)
         return 2
-    rows = check(cols, pairs)
-    print(json.dumps(rows, indent=2) if a.json else render(rows))
-    return 1 if any("error" in r or not r["aa"] for r in rows) else 0
+    results = {name: check(cols, pairs) for name, cols in themes.items()}
+    if a.json:
+        print(json.dumps(results if len(results) > 1 else results[""], indent=2))
+    else:
+        print("\n\n".join((f"== {name}\n" if name else "") + render(rows) for name, rows in results.items()))
+    return 1 if any("error" in r or not r["aa"] for rows in results.values() for r in rows) else 0
 
 
 if __name__ == "__main__":

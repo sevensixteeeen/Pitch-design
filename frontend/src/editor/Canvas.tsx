@@ -1,12 +1,13 @@
 // S08 canvas (Konva). Every page is drawn on its own stage, stacked vertically with a label and page
 // actions above it (components.md, Canvas + Page). One page is active: selecting, moving, resizing,
 // rotating, snapping and typing happen there. Clicking another page makes it active.
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Arrow, Ellipse, Group, Image as KonvaImage, Label, Layer, Line, Rect, Stage, Tag, Text, Transformer } from "react-konva";
 import type Konva from "konva";
 import { Copy, Plus, Trash2 } from "lucide-react";
 import { MAX_PAGES, type Element, type ImageElement, type LineElement, type Page, type TextElement } from "../lib/document";
 import { cn } from "../lib/cn";
+import { useTheme, type Theme } from "../lib/theme";
 import { IconButton } from "../components/ui/Button";
 import { commitText } from "./commands";
 import { CanvasMenu } from "./CanvasMenu";
@@ -38,8 +39,9 @@ const SIDES_X = ["middle-left", "middle-right"];
 const ALL_ANCHORS = [...CORNERS, ...SIDES_X, "top-center", "bottom-center"];
 const ROTATION_SNAPS = [0, 45, 90, 135, 180, 225, 270, 315];
 
-/** Canvas colours and spacing come from the design tokens (components.md, ground rules). */
-function tokens() {
+/** Canvas colours and spacing come from the design tokens (components.md, ground rules). They depend on
+ *  the theme on screen, so `theme` is passed only to read them again when it changes. */
+function tokens(_theme: Theme) {
   const css = getComputedStyle(document.documentElement);
   const v = (name: string) => css.getPropertyValue(name).trim();
   return {
@@ -56,6 +58,12 @@ function tokens() {
   };
 }
 type Colours = ReturnType<typeof tokens>;
+
+/** The selection box, guides and handles follow light / dark; the pages themselves keep their own colours. */
+function useColours() {
+  const theme = useTheme();
+  return useMemo(() => tokens(theme), [theme]);
+}
 
 /**
  * Draws one page (0-based) as an image at the design's real size, `times` bigger (the Download panel's
@@ -328,7 +336,7 @@ function PageHeader({ index, count, active, readOnly, width, height }: { index: 
  * as the canvas, so it needs an EditorContext (for photo links); TemplatePreview gives it one.
  */
 export function PagePreview({ page, width, height, box }: { page: Page; width: number; height: number; box: { width: number; height: number } }) {
-  const [colours] = useState(tokens);
+  const colours = useColours();
   const k = Math.min(box.width / width, box.height / height);
   return (
     <Stage width={Math.round(width * k)} height={Math.round(height * k)} listening={false}>
@@ -365,7 +373,7 @@ export function Canvas({ exportRef }: { exportRef: RefObject<ExportPage | null> 
   const blocks = useRef<(HTMLElement | null)[]>([]);
   const transformer = useRef<Konva.Transformer>(null);
   const lockedBox = useRef<Konva.Transformer>(null); // outline only, for selected locked elements
-  const [colours] = useState(tokens);
+  const colours = useColours();
   const [guides, setGuides] = useState<{ v: number[]; h: number[]; gaps: Gap[] }>({ v: [], h: [], gaps: [] });
   const noGuides = { v: [], h: [], gaps: [] };
   /** lines a resize handle can snap to, worked out when a resize starts */

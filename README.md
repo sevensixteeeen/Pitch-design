@@ -10,12 +10,13 @@
 </p>
 
 <p align="center">
-  React · Konva · FastAPI · Supabase · 92 API tests · 76 browser tests
+  React · Konva · FastAPI · Supabase · light and dark · 92 API tests · 79 browser tests
 </p>
 
 ## Screenshots
 
-The "Glow" look: midnight black, electric blue and a spark of orange. Shown with made-up data.
+The "Glow" look: midnight black, electric blue and a spark of orange, in dark and light. Pitch follows your
+computer's setting, or pick one in Settings. Shown with made-up data.
 
 <table>
   <tr>
@@ -40,6 +41,17 @@ The "Glow" look: midnight black, electric blue and a spark of orange. Shown with
   <img src="replica/brand/glow-phone.png" alt="Projects on a phone-sized screen" width="260"><br>
   <b>On a phone</b>
 </p>
+
+<table>
+  <tr>
+    <td><img src="replica/brand/light-home.png" alt="Home in light mode: white panels, a pale blue and orange glow"></td>
+    <td><img src="replica/brand/light-editor.png" alt="The editor in light mode: a light grey workspace around the poster"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Home, light</b></td>
+    <td align="center"><b>Editor, light</b></td>
+  </tr>
+</table>
 
 ## What you can do
 
@@ -82,7 +94,7 @@ uv run pytest        # 92 API tests, on a throwaway local Postgres
 
 cd frontend
 npx playwright install chromium   # the first time only
-npm run e2e          # 76 browser tests, about 5 minutes; never touch Supabase
+npm run e2e          # 79 browser tests, about 6 minutes; never touch Supabase
 ```
 
 Everything else, such as your own Supabase project, the database setup and fixes for common errors, is in
@@ -115,7 +127,7 @@ A few choices worth knowing (the whole backend, with diagrams, is in **[SYSTEM-D
 - **30 of 30** must-have and **14 of 14** should-have features built (`replica/features.csv`)
 - **94.9 / 100** feature parity with the original's core editor
 - **21 bugs** found and written up in `replica/bugs.md`, all fixed
-- **92 API tests** and **76 browser tests**, all passing
+- **92 API tests** and **79 browser tests**, all passing, with an accessibility scan in light and dark
 
 ## Where things are
 

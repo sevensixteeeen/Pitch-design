@@ -8,10 +8,7 @@
   #root {
     height: 100%;
   }
-  /* Pitch is a dark app ("Glow", replica/brand.md): the browser's own parts (scrollbars, pickers) match */
-  :root {
-    color-scheme: dark;
-  }
+  /* light or dark: tokens.css sets the colours and color-scheme (so scrollbars and pickers match) per theme */
   body {
     background: var(--tk-color-surface);
     color: var(--tk-color-text);
@@ -38,19 +35,24 @@
 }
 
 @layer utilities {
-  /* The glow: Electric Blue rising into Cantaloupe Orange from the bottom, over Midnight, with faint
-     vertical lines. Behind the login panel and the main screens; never in the editor (the design is the star). */
+  /* The glow: Electric Blue rising into Cantaloupe Orange from the bottom, with faint vertical lines. The brand
+     colours themselves, at a strength each theme sets (strong over Midnight, a pale wash in light). Behind the
+     login panel and the main screens; never in the editor (the design is the star). */
   .bg-glow {
     background:
-      repeating-linear-gradient(90deg, color-mix(in srgb, var(--tk-color-text) 2.5%, transparent) 0 1px, transparent 1px 9px),
-      radial-gradient(60% 55% at 50% 105%, color-mix(in srgb, var(--tk-color-spark) 65%, transparent), transparent 70%),
-      radial-gradient(70% 60% at 50% 72%, color-mix(in srgb, var(--tk-color-accent) 55%, transparent), transparent 72%),
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--tk-color-text) var(--tk-glow-lines), transparent) 0 1px, transparent 1px 9px),
+      radial-gradient(60% 55% at 50% 105%, color-mix(in srgb, var(--tk-brand-spark) var(--tk-glow-orange), transparent), transparent 70%),
+      radial-gradient(70% 60% at 50% 72%, color-mix(in srgb, var(--tk-brand-blue) var(--tk-glow-blue), transparent), transparent 72%),
       var(--tk-color-surface);
   }
-  /* Glass: a see-through, slightly blurred card over the glow */
+  /* Glass: a see-through, slightly blurred card over the glow (a hint of light over dark, frosted white in light) */
   .glass {
-    background: color-mix(in srgb, var(--tk-color-text) 6%, transparent);
-    border-color: color-mix(in srgb, var(--tk-color-text) 14%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--tk-color-text) var(--tk-glow-glass),
+      color-mix(in srgb, var(--tk-color-bg) var(--tk-glow-glass-base), transparent)
+    );
+    border-color: color-mix(in srgb, var(--tk-color-text) var(--tk-glow-glass-edge), transparent);
     backdrop-filter: blur(14px);
   }
 }

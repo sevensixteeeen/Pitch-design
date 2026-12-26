@@ -243,4 +243,4 @@ Automated: 90 API tests, 63 end-to-end tests (61 on fake data, 2 in the new "rea
 
 ## Totals (2026-10-30, after Settings)
 
-Automated: 92 API tests, 76 end-to-end tests (73 on fake data, 3 in real-mode).
+Automated: 92 API tests, 79 end-to-end tests (76 on fake data, 3 in real-mode). Since light mode (2026-11-05) the suite runs with the browser's light setting; `e2e/theme.spec.ts` scans the main screens in dark.

@@ -1,3 +1,4 @@
+== dark
   AAA   16.77:1  text                     on bg                   
   AAA   18.25:1  text                     on surface              
   AAA   14.97:1  text                     on surface-hover        
@@ -26,5 +27,43 @@
   PASS   6.08:1  selection                on workspace            ui
   PASS   6.82:1  guide                    on bg                   ui
   PASS   7.22:1  guide                    on workspace            ui
+  AA     6.82:1  spark                    on bg                   
+  AAA    7.42:1  spark                    on surface              
+  AA     5.81:1  text-muted               on accent-soft          
 
-  28 pairs, 0 failing AA
+  31 pairs, 0 failing AA
+
+== light
+  AAA   18.26:1  text                     on bg                   
+  AAA   16.84:1  text                     on surface              
+  AAA   15.45:1  text                     on surface-hover        
+  AAA   15.06:1  text                     on workspace            
+  AAA   15.84:1  text                     on accent-soft          
+  AA     6.68:1  text-muted               on bg                   
+  AA     6.16:1  text-muted               on surface              
+  AA     5.65:1  text-muted               on surface-hover        
+  AA     5.51:1  text-muted               on workspace            
+  AAA   18.26:1  on-inverse               on inverse              
+  AA     5.85:1  on-accent                on accent               
+  AAA    7.32:1  on-accent                on accent-hover         
+  AA     5.85:1  accent                   on bg                   
+  AA     5.07:1  accent                   on accent-soft          
+  AA     5.42:1  on-danger                on danger               
+  AA     5.42:1  danger                   on bg                   
+  AA     4.58:1  danger                   on surface-hover        
+  AA     5.18:1  on-inverse               on guide                
+  AA     5.41:1  success                  on bg                   
+  AA     5.68:1  warning                  on bg                   
+  PASS   3.56:1  border-input             on bg                   ui
+  PASS   3.28:1  border-input             on surface              ui
+  PASS   5.85:1  accent                   on bg                   ui
+  PASS   5.39:1  accent                   on surface              ui
+  PASS   4.80:1  selection                on bg                   ui
+  PASS   3.96:1  selection                on workspace            ui
+  PASS   5.18:1  guide                    on bg                   ui
+  PASS   4.27:1  guide                    on workspace            ui
+  AA     5.18:1  spark                    on bg                   
+  AA     4.77:1  spark                    on surface              
+  AA     5.80:1  text-muted               on accent-soft          
+
+  31 pairs, 0 failing AA
